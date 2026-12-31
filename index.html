@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A New Year greeting website for the students of a cybersecurity department. A campus tower shaped like a giant padlock spells 2027 in its lit windows at dusk, with students in graduation caps partying under the shackle while fireworks burst into padlocks, shields and keys. Tap the sky for fireworks, decrypt a security-themed wish, watch the countdown to midnight, and read a letter to classmates. An illustrated digital greeting card or e-card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&family=Yeseva+One&display=swap">
+<style>
+:root{--night:#04282f;--teal:#0b4a52;--cream:#fff3dc;--lit:#ffe08a;--coral:#ff7357;--ink:#2b0d12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--cream);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,7.5vw,76px)}h2{font-size:clamp(32px,4.5vw,48px)}p{margin:0}
+#hero{position:relative;height:max(790px,100svh);max-height:1040px;overflow:hidden;background:linear-gradient(#04282f,#0d5860 48%,#d9735f 88%,#ffa77b);display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;touch-action:manipulation}
+#sky,#city{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#city{top:auto;bottom:0;height:46%}
+#say{position:relative;text-align:center;padding:clamp(28px,6vh,64px) 20px 0;pointer-events:none}
+#say p{font-size:clamp(17px,2.2vw,21px);margin-top:12px}
+#count{font-weight:500;font-variant-numeric:tabular-nums;color:var(--lit)}
+#tower{position:relative;width:min(88vw,520px)}
+#roof{display:block;width:100%;margin-bottom:-1px}
+#win{display:grid;grid-template-columns:repeat(17,1fr);gap:clamp(3px,.8vw,6px);padding:clamp(8px,1.6vw,14px);background:linear-gradient(90deg,#08333a 82%,#052429 82%)}
+#win i{aspect-ratio:1/1.12;background:#11505a;border-radius:1px;transition:background .3s}
+#win i.on{background:var(--lit)}#win i.w{background:var(--coral)}
+#bar{display:flex;gap:14px;align-items:center;min-height:88px;padding:12px 16px;background:#052429;cursor:default}
+#wish{flex:1;line-height:1.35;overflow-wrap:anywhere}#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:500 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--coral);color:var(--ink);cursor:pointer;flex:none}
+button:hover{background:#ff8b73}button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+section{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+section>div{max-width:1080px;margin:auto}
+#letter{background:var(--coral);color:var(--ink)}
+#letter>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
+#letter p{font-size:clamp(18px,2vw,21px);max-width:60ch}#letter p+p{margin-top:1em}
+#hopes{background:var(--teal)}
+ul{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}
+li b{display:block;font:400 26px/1.2 "Yeseva One",Georgia,serif;color:var(--lit);margin-bottom:6px}
+footer{padding:28px 20px;text-align:center}
+@media(max-width:640px){#letter>div,ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header id="hero">
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="city" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#b9645a" d="M0 400V210h70v-50h90v90h60V120h80v150h90V180h110v-40h60v90h120V150h90v80h70V110h90v130h80V170h90v60h100v-90h100V400z"/>
+<path fill="#5d4a50" d="M0 400V280h110v-70q45-40 90 0v100h90V240h120v90h380V230h100v60h80V200l50-50 50 50v110h130V400z"/>
+<path fill="#0a3b43" d="M0 400v-50h180v-40h120v50h600v-60h110v40h190v60z"/>
+</svg>
+<div id="say"><h1>Happy New Year</h1><p>To all of us in the cybersecurity department</p><p id="count" role="timer"></p></div>
+<div id="tower">
+<svg id="roof" viewBox="0 0 520 186" aria-hidden="true">
+<g fill="none"><path d="M62 180V112a88 88 0 0 1 88-88h220a88 88 0 0 1 88 88v68" stroke="#5f8f93" stroke-width="38"/><path d="M57 180V112a93 93 0 0 1 93-93h220a93 93 0 0 1 93 93v68" stroke="#a9cfcc" stroke-width="24"/><path d="M50 176V112a100 100 0 0 1 100-100h220" stroke="#e9f6ee" stroke-width="5" stroke-linecap="round"/>
+<path d="M81 96Q170 134 260 104Q350 134 439 96" stroke="#052429" stroke-width="2"/></g>
+<path fill="#052429" d="M34 164h56v14H34zM430 164h56v14h-56z"/>
+<g id="bulbs"></g><g id="folk"></g><path fill="#052429" d="M0 176h520v10H0z"/></svg>
+<div id="win" role="img" aria-label="Padlock-shaped campus tower with its lit windows spelling 2027"></div>
+<div id="bar"><p id="wish">Tap a window to decrypt a wish, or the sky for fireworks.</p><span id="live" aria-live="polite"></span><button id="go">Decrypt a wish</button></div>
+</div>
+</header>
+<main>
+<section id="letter"><div><h2>We made it through another year</h2><div>
+<p>Dear classmates,</p>
+<p>Another year of lectures, labs and deadlines is done. We chased bugs that turned out to be one missing character, broke virtual machines we had only just set up, and learned to read the error message before asking for help. Most of the time, anyway.</p>
+<p>What made it good was doing it together: the shared notes, the late-night group chats, and the friend who explained it one more time before the exam. Thank you for that.</p>
+<p>One day we’ll be the people who keep others safe online. Until then, let’s stay curious, keep practising and look out for each other.</p>
+<p>Happy New Year to you and your families.</p>
+</div></div></section>
+<section id="hopes"><div><h2>What I wish us for 2027</h2><ul>
+<li><b>Access granted</b>To the grades, internships and first jobs we’re working for.</li>
+<li><b>Flags captured</b>Hard challenges, and that great moment when one finally cracks.</li>
+<li><b>Real downtime</b>Enough sleep, proper holidays and weekends without an assignment.</li>
+<li><b>A trusted network</b>Friends from this class who stay friends long after graduation.</li>
+</ul></div></section>
+</main>
+<footer>Here’s to a safe and secure 2027.</footer>
+<script>{
+const $=i=>document.getElementById(i),hero=$('hero'),win=$('win'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// windows: 2027 in a 3x5 pixel font, 17 columns wide
+const F={2:'111001111100111',0:'111101101101111',7:'111001001001001'},W=17,H=8;
+let h='';for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=x-1,d=c>>2,k=c%4,r=y-1;h+=`<i${c>=0&&d<4&&k<3&&r>=0&&r<5&&F['2027'[d]][r*3+k]=='1'?' class="on"':''}></i>`}
+win.innerHTML=h;
+$('bulbs').innerHTML=[...Array(16)].map((_,i)=>{const t=(i%8+.5)/8,a=i>7,y0=a?104:96,y1=a?96:104,y=(1-t)**2*y0+2*t*(1-t)*134+t*t*y1;return`<circle cx="${(a?260:81)+t*179}" cy="${y+4}" r="4" fill="${['#ffe08a','#ff7357','#fff3dc'][i%3]}"/>`}).join('');
+$('folk').innerHTML=[[112,'#ff7357',1],[150,'#fff3dc',-1],[196,'#ffe08a',1],[238,'#9fd8d2',1],[276,'#ff7357',-1],[322,'#fff3dc',1],[368,'#9fd8d2',1],[406,'#ffe08a',-1]].map(([x,c,s],i)=>`<g transform="translate(${x} ${94+i%3*2}) scale(${s} 1)"><path d="M-8 84V62q0-9 8-9t8 9V84z" fill="${c}"/><path d="M5 59L15 47" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M12 36h7l-1 8h-5z" fill="#fff3dc"/><circle cy="45" r="6.5" fill="${['#7a4630','#e2a77f','#4c2a20','#c98660'][i%4]}"/><path d="M-7 45a7 7 0 0 1 14-1q-7-4-14 1z" fill="#1c1013"/>${i%2?"":`<path d="M-6 37h12v5q-6-3-12 0z" fill="#052429"/><path d="M-12 36L0 31l12 5L0 41z" fill="#0f2f3a" stroke="#a9cfcc" stroke-width=".8"/><path d="M-9 37v8" stroke="#ffe08a" stroke-width="1.6"/>`}</g>`).join('');
+const wishes=['May your code run on the first try.','May every flag be yours before the timer ends.','May the exam cover exactly what you revised.','May your virtual machine never freeze mid-lab.','May your assignment upload before 11:59 pm.','May your group project have no silent members.','May your Wi-Fi be strong and your password stronger.','May nobody plug in the USB stick they found.','May your attendance never need a recovery plan.','May Wireshark finally make sense.','May your internship reply not land in spam.','May you always remember to back up your project.'];
+let wi=Math.random()*wishes.length|0;
+const cv=$('sky'),g=cv.getContext('2d'),C=['#ffe08a','#ff7357','#fff3dc','#ff9fb0','#8ff0e0'];
+let vw=0,vh=0,ps=[],rk=[],raf=0,last=0,next=0,seen=true;
+// firework outlines, in a -1..1 box; each spark flies towards its own point
+const line=(q,n)=>{const L=q.slice(1).map((b,i)=>Math.hypot(b[0]-q[i][0],b[1]-q[i][1])),T=L.reduce((a,b)=>a+b);return[...Array(n)].map((_,k)=>{let d=k/n*T,i=0;while(d>L[i]&&i<L.length-1)d-=L[i++];const f=d/L[i],a=q[i],b=q[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]})};
+const arc=(x,y,R,a,b)=>[...Array(17)].map((_,i)=>{const t=a+(b-a)*i/16;return[x+R*Math.cos(t),y+R*Math.sin(t)]}),P=Math.PI;
+const shapes=[
+ [line([[-.8,-.1],[.8,-.1],[.8,1],[-.8,1],[-.8,-.1]],46),[...line([[-.5,-.1],...arc(0,-.45,.5,-P,0),[.5,-.1]],26),...line(arc(0,.35,.14,0,2*P),8),...line([[0,.5],[0,.75]],4)]],
+ [line([[0,-1],[.4,-.8],[.85,-.72],[.82,0],[.55,.55],[0,1],[-.55,.55],[-.82,0],[-.85,-.72],[-.4,-.8],[0,-1]],52),line([[-.38,0],[-.08,.32],[.42,-.32]],20)],
+ [line(arc(-.6,0,.4,0,2*P),28),[...line([[-.2,0],[1,0],[1,.35]],26),...line([[.68,0],[.68,.28]],6)]]];
+let si=0;
+const boom=(x,y,s=1)=>{const k=Math.random()*5|0,c=C[k],c2=C[(k+1+(Math.random()*4|0))%5],add=(vx,vy,c)=>ps.push({t:[x,y],x,y,vx:vx*s,vy:vy*s,l:1,c});
+ if(si%4<3)shapes[si%4].forEach((q,i)=>q.forEach(([a,b])=>add(a*135,b*135,i?c2:c)));
+ else for(let i=0;i<70;i++){const a=i/70*12.566,v=(i<35?150:85)*(.88+Math.random()*.2);add(Math.cos(a)*v,Math.sin(a)*v,i<35?c:c2)}
+ si++};
+const launch=(x,y)=>{if(still){g.clearRect(0,0,vw,vh);frozen(x,y)}else if(rk.length<12)rk.push({t:[x,vh*.7],x,y:vh*.7,ty:y,c:C[0]})};
+const trail=(t,c,a)=>{g.globalAlpha=a;g.strokeStyle=c;g.beginPath();g.moveTo(t[0],t[1]);for(let i=2;i<t.length;i+=2)g.lineTo(t[i],t[i+1]);g.stroke()};
+const push=(o,n)=>{o.t.push(o.x,o.y);if(o.t.length>n*2)o.t.splice(0,2)};
+const step=dt=>{
+ g.clearRect(0,0,vw,vh);g.lineCap='round';g.lineWidth=2.5;
+ rk=rk.filter(r=>{r.y-=Math.max(160,(r.y-r.ty)*3)*dt;push(r,14);trail(r.t,r.c,.9);if(r.y<=r.ty){boom(r.x,r.y,Math.min(1.25,vw/700+.35));return false}return true});
+ ps=ps.filter(p=>{const f=Math.exp(-1.3*dt);p.vx*=f;p.vy=p.vy*f+45*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*.55;if(p.l<=0)return false;push(p,11);const a=Math.min(1,p.l*1.5);trail(p.t,p.c,a*.35);trail(p.t.slice(-8),p.c,a);return true});g.globalAlpha=1};
+const frozen=(x,y)=>{boom(x,y,.9);for(let i=0;i<40;i++)step(.016);ps=[]};
+const opening=()=>{boom(vw*.14,vh*.24);boom(vw*.86,vh*.2);boom(vw*.74,vh*.4,.7);for(let i=0;i<38;i++)step(.016);if(still)ps=[]};
+const size=()=>{const r=hero.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(r.width===vw&&r.height===vh)return;vw=r.width;vh=r.height;cv.width=vw*d;cv.height=vh*d;g.setTransform(d,0,0,d,0,0);ps=[];rk=[];opening()};
+const auto=()=>{const n=vw<800,e=(n?.2:.12)+Math.random()*(n?.14:.1);launch(vw*(Math.random()<.5?e:1-e),vh*((n?.3:.18)+Math.random()*(n?.1:.24)))};
+const tick=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;if(t>next){next=t+1100+Math.random()*1300;auto()}step(dt);raf=requestAnimationFrame(tick)};
+const run=()=>{cancelAnimationFrame(raf);if(!still&&seen&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}};
+const sizeWatch=new ResizeObserver(size);sizeWatch.observe(hero);size();
+const viewWatch=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run()});viewWatch.observe(hero);
+document.addEventListener('visibilitychange',run);
+let dt0=0;
+const decrypt=m=>{clearInterval(dt0);$('live').textContent=m;$('wish').setAttribute('aria-hidden','true');if(still){$('wish').textContent=m;return}let n=0;const go=()=>{$('wish').textContent=[...m].map((c,i)=>i<n||c===' '?c:'01#$%&*+=?x7f'[Math.random()*13|0]).join('');if(n>=m.length)clearInterval(dt0);n+=2};go();dt0=setInterval(go,35)};
+const wish=el=>{win.querySelector('.w')?.classList.remove('w');el.classList.add('w');decrypt(wishes[wi++%wishes.length])};
+$('go').onclick=()=>{const o=win.querySelectorAll('i:not(.on):not(.w)');wish(o[Math.random()*o.length|0]);auto()};
+hero.addEventListener('click',e=>{if(e.target.closest('#bar'))return;if(e.target.matches('#win i'))return wish(e.target);const r=hero.getBoundingClientRect();launch(e.clientX-r.left,Math.min(e.clientY-r.top,vh*.6))});
+const ny=new Date(2027,0,1);let before=Date.now()<ny;
+const clock=()=>{const s=Math.ceil((ny-Date.now())/1000);if(s>0){const p=n=>String(n).padStart(2,'0'),d=s/86400|0;$('count').textContent=(d?d+(d>1?' days ':' day '):'')+`${p((s%86400)/3600|0)}:${p((s%3600)/60|0)}:${p(s%60)} until midnight`}else{$('count').textContent='2027 is here';if(before){before=false;for(let i=0;i<9;i++)setTimeout(()=>launch(vw*(.1+.8*Math.random()),vh*(.1+.3*Math.random())),i*220)}clearInterval(iv)}};
+const iv=setInterval(clock,1000);clock();
+}</script></body></html>
